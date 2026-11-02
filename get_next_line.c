@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 11:00:03 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/02 17:25:20 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/02 19:25:07 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,21 +14,19 @@
 #include <stdlib.h>
 #include "get_next_line.h"
 
-char    *del_save(char *save)
+char	*del_save(char *save)
 {
 	char	*rest;
 	size_t	i;
-	size_t	j;	
+	size_t	j;
+
 	if (!save)
 		return (NULL);
 	i = 0;
 	while (save[i] && save[i] != '\n')
 		i++;
 	if (!save[i] || !save[i + 1])
-	{
-		free(save);
-		return (NULL);
-	}
+		return (free(save), NULL);
 	i++;
 	rest = malloc(ft_strlen(save + i) + 1);
 	if (!rest)
@@ -44,14 +42,14 @@ char    *del_save(char *save)
 	return (rest);
 }
 
-char *extract_line(char *save)
+char	*extract_line(char *save)
 {
-	char *line;
-	size_t len;
-	size_t i;
+	char	*line;
+	size_t	len;
+	size_t	i;
 
 	if (!save)
-		return(NULL);
+		return (NULL);
 	len = 0;
 	while (save[len] && save[len] != '\n')
 		len++;
@@ -59,7 +57,7 @@ char *extract_line(char *save)
 		len++;
 	line = malloc(len + 1);
 	if (!line)
-		return(NULL);
+		return (NULL);
 	i = 0;
 	while (i < len)
 	{
@@ -67,13 +65,14 @@ char *extract_line(char *save)
 		i++;
 	}
 	line[i] = '\0';
-	return(line);
+	return (line);
 }
 
 static char	*read_to_save(int fd, char *save)
 {
 	char	*buf;
 	ssize_t	n;
+
 	buf = malloc(BUFFER_SIZE + 1);
 	if (!buf)
 		return (NULL);
@@ -100,6 +99,7 @@ char	*get_next_line(int fd)
 {
 	static char	*save;
 	char		*line;
+
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	save = read_to_save(fd, save);
@@ -110,10 +110,10 @@ char	*get_next_line(int fd)
 	return (line);
 }
 
-int main()
+int	main(void)
 {
-	int fd;
-	char *line;
+	int		fd;
+	char	*line;
 
 	fd = open("test.txt", O_RDONLY);
 	if (fd < 0)
@@ -122,15 +122,13 @@ int main()
 		return (1);
 	}
 	line = get_next_line(fd);
-	
 	while (*line)
 	{
 		printf("%s", line);
 		free(line);
-		line = get_next_line(fd);	
+		line = get_next_line(fd);
 	}
 	free (line);
 	close (fd);
 	return (0);
-	
 }
