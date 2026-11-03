@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 11:00:03 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/02 19:25:07 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/03 02:41:34 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,9 +88,11 @@ static char	*read_to_save(int fd, char *save)
 		}
 		buf[n] = '\0';
 		save = ft_strjoin_free(save, buf);
+		if (!save)
+			return (NULL);
 	}
-	if (!save)
-		return (NULL);
+	//if (!save)
+	//	return (NULL);
 	free(buf);
 	return (save);
 }
@@ -103,32 +105,36 @@ char	*get_next_line(int fd)
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	save = read_to_save(fd, save);
-	if (!save)
+	if (!save || !save[0])
 		return (NULL);
 	line = extract_line(save);
 	save = del_save(save);
 	return (line);
 }
 
-int	main(void)
-{
-	int		fd;
-	char	*line;
-
-	fd = open("test.txt", O_RDONLY);
-	if (fd < 0)
-	{
-		printf("Error fd");
-		return (1);
-	}
-	line = get_next_line(fd);
-	while (*line)
-	{
-		printf("%s", line);
-		free(line);
-		line = get_next_line(fd);
-	}
-	free (line);
-	close (fd);
-	return (0);
-}
+//int	main(void)
+//{
+//	int		fd;
+//	char	*line;
+//
+//	fd = open("empty.txt", O_RDONLY);
+//	if (fd < 0)
+//	{
+//		printf("Error fd");
+//		return (1);
+//	}
+//	line = get_next_line('\0');
+//	//if (!line)
+//	//	return (0);
+//	while (*line)
+//	{
+//		printf("%s", line);
+//		free(line);
+//		line = get_next_line(fd);
+//	}
+//	free (line);
+//	if ((line = get_next_line(fd)) != NULL)
+//		printf("ERROR NUL PAS BIEN :(\n");		
+//	close (fd);
+//	return (0);
+//}
