@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 11:00:03 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/03 13:35:15 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/03 22:55:36 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,10 @@ static char	*read_to_save(int fd, char *save)
 
 	buf = malloc(BUFFER_SIZE + 1);
 	if (!buf)
+	{
+		free(save);
 		return (NULL);
+	}
 	n = 1;
 	while (n > 0 && !ft_strchr(save, '\n'))
 	{
@@ -89,10 +92,11 @@ static char	*read_to_save(int fd, char *save)
 		buf[n] = '\0';
 		save = ft_strjoin_free(save, buf);
 		if (!save)
+		{
+			free(buf);
 			return (NULL);
+		}
 	}
-	if (!save)
-		return (NULL);
 	free(buf);
 	return (save);
 }
@@ -114,33 +118,39 @@ char	*get_next_line(int fd)
 		return (save);
 	}
 	line = extract_line(save);
+	if (!line)
+	{
+		free(save);
+		save = NULL;
+		return(NULL);
+	}
 	save = del_save(save);
 	return (line);
 }
 
-//int	main(void)
-//{
-//	int		fd;
-//	char	*line;
-//
-//	fd = open("empty.txt", O_RDONLY);
-//	if (fd < 0)
-//	{
-//		printf("Error fd");
-//		return (1);
-//	}
-//	line = get_next_line(fd);
-//	if (!line)
-//		return (0);
-//	while (*line)
-//	{
-//		printf("%s", line);
-//		free(line);
-//		line = get_next_line(fd);
-//	}
-//	free (line);
-//	if ((line = get_next_line(fd)) != NULL)
-//		printf("CA RETOURNE PAS NULL C PAS BIEN :(\n");		
-//	close (fd);
-//	return (0);
-//}
+int	main(void)
+{
+	int		fd;
+	char	*line;
+
+	fd = open("giant_line.txt", O_RDONLY);
+	if (fd < 0)
+	{
+		printf("Error fd");
+		return (1);
+	}
+	line = get_next_line(fd);
+	if (!line)
+		return (0);
+	while (line)
+	{
+		printf("%s", line);
+		free(line);
+		line = get_next_line(fd);
+	}
+	free (line);
+	if ((line = get_next_line(fd)) != NULL)
+		printf("CA RETOURNE PAS NULL C PAS BIEN :(\n");		
+	close (fd);
+	return (0);
+}

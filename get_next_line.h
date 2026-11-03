@@ -6,15 +6,16 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 19:10:00 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/02 19:13:24 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/03 21:09:48 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef GET_NEXT_LINE_H
 # define GET_NEXT_LINE_H
-//# define BUFFER_SIZE 1
-//# define BUFFER_SIZE 10
-//# define BUFFER_SIZE 1000000
+
+#ifndef BUFFER_SIZE
+# define BUFFER_SIZE 42
+#endif
 
 # include <stdlib.h>
 # include <fcntl.h>
