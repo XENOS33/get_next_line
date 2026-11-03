@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 11:00:03 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/03 22:55:36 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/03 23:05:11 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -122,35 +122,35 @@ char	*get_next_line(int fd)
 	{
 		free(save);
 		save = NULL;
-		return(NULL);
+		return (NULL);
 	}
 	save = del_save(save);
 	return (line);
 }
 
-int	main(void)
-{
-	int		fd;
-	char	*line;
-
-	fd = open("giant_line.txt", O_RDONLY);
-	if (fd < 0)
-	{
-		printf("Error fd");
-		return (1);
-	}
-	line = get_next_line(fd);
-	if (!line)
-		return (0);
-	while (line)
-	{
-		printf("%s", line);
-		free(line);
-		line = get_next_line(fd);
-	}
-	free (line);
-	if ((line = get_next_line(fd)) != NULL)
-		printf("CA RETOURNE PAS NULL C PAS BIEN :(\n");		
-	close (fd);
-	return (0);
-}
+//int	main(void)
+//{
+//	int		fd;
+//	char	*line;
+//
+//	fd = open("giant_line.txt", O_RDONLY);
+//	if (fd < 0)
+//	{
+//		printf("Error fd");
+//		return (1);
+//	}
+//	line = get_next_line(fd);
+//	if (!line)
+//		return (0);
+//	while (line)
+//	{
+//		printf("%s", line);
+//		free(line);
+//		line = get_next_line(fd);
+//	}
+//	free (line);
+//	if ((line = get_next_line(fd)) != NULL)
+//		printf("CA RETOURNE PAS NULL C PAS BIEN :(\n");		
+//	close (fd);
+//	return (0);
+//}
