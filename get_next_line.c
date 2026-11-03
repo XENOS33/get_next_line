@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 11:00:03 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/03 02:41:34 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/03 13:35:15 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,8 +91,8 @@ static char	*read_to_save(int fd, char *save)
 		if (!save)
 			return (NULL);
 	}
-	//if (!save)
-	//	return (NULL);
+	if (!save)
+		return (NULL);
 	free(buf);
 	return (save);
 }
@@ -105,8 +105,14 @@ char	*get_next_line(int fd)
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	save = read_to_save(fd, save);
-	if (!save || !save[0])
+	if (!save)
 		return (NULL);
+	if (save[0] == '\0')
+	{
+		free(save);
+		save = NULL;
+		return (save);
+	}
 	line = extract_line(save);
 	save = del_save(save);
 	return (line);
@@ -123,9 +129,9 @@ char	*get_next_line(int fd)
 //		printf("Error fd");
 //		return (1);
 //	}
-//	line = get_next_line('\0');
-//	//if (!line)
-//	//	return (0);
+//	line = get_next_line(fd);
+//	if (!line)
+//		return (0);
 //	while (*line)
 //	{
 //		printf("%s", line);
@@ -134,7 +140,7 @@ char	*get_next_line(int fd)
 //	}
 //	free (line);
 //	if ((line = get_next_line(fd)) != NULL)
-//		printf("ERROR NUL PAS BIEN :(\n");		
+//		printf("CA RETOURNE PAS NULL C PAS BIEN :(\n");		
 //	close (fd);
 //	return (0);
 //}
