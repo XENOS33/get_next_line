@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 11:00:03 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/03 23:07:49 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/04 13:56:27 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,16 +86,12 @@ static char	*read_to_save(int fd, char *save)
 		if (n < 0)
 		{
 			free(buf);
-			free(save);
-			return (NULL);
+			return (free(save), NULL);
 		}
 		buf[n] = '\0';
 		save = ft_strjoin_free(save, buf);
 		if (!save)
-		{
-			free(buf);
-			return (NULL);
-		}
+			return (free(buf), NULL);
 	}
 	free(buf);
 	return (save);

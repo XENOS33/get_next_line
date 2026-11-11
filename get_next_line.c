@@ -6,7 +6,7 @@
 /*   By: clbranas <clbranas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 11:00:03 by clbranas          #+#    #+#             */
-/*   Updated: 2026/11/03 23:05:11 by clbranas         ###   ########.fr       */
+/*   Updated: 2026/11/06 15:43:48 by clbranas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,16 +86,12 @@ static char	*read_to_save(int fd, char *save)
 		if (n < 0)
 		{
 			free(buf);
-			free(save);
-			return (NULL);
+			return (free(save), NULL);
 		}
 		buf[n] = '\0';
 		save = ft_strjoin_free(save, buf);
 		if (!save)
-		{
-			free(buf);
-			return (NULL);
-		}
+			return (free(buf), NULL);
 	}
 	free(buf);
 	return (save);
@@ -128,29 +124,35 @@ char	*get_next_line(int fd)
 	return (line);
 }
 
-//int	main(void)
-//{
-//	int		fd;
-//	char	*line;
-//
-//	fd = open("giant_line.txt", O_RDONLY);
-//	if (fd < 0)
-//	{
-//		printf("Error fd");
-//		return (1);
-//	}
-//	line = get_next_line(fd);
-//	if (!line)
-//		return (0);
-//	while (line)
-//	{
-//		printf("%s", line);
-//		free(line);
-//		line = get_next_line(fd);
-//	}
-//	free (line);
-//	if ((line = get_next_line(fd)) != NULL)
-//		printf("CA RETOURNE PAS NULL C PAS BIEN :(\n");		
-//	close (fd);
-//	return (0);
-//}
+int	main(int ac, char **av)
+{
+	int		fd;
+	char	*line;
+
+	if (ac < 2)
+	{
+		printf("To few argument\n");
+		return(0);
+	}
+	else
+		fd = open(av[1], O_RDONLY);
+	if (fd < 0)
+	{
+		printf("Error fd\n");
+		return (1);
+	}
+	line = get_next_line(fd);
+	if (!line)
+		return (0);
+	while (line)
+	{
+		printf("%s", line);
+		free(line);
+		line = get_next_line(fd);
+	}
+	free (line);
+	if ((line = get_next_line(fd)) != NULL)
+		printf("CA RETOURNE PAS NULL C PAS BIEN :(\n");
+	close (fd);
+	return (0);
+}
